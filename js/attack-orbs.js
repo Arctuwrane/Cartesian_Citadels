@@ -1,15 +1,18 @@
 
 const AttackOrbs = {
   // Physical dimensions
-  diameter: 3 * 3.77952755906, // 3 mm
-  borderWidth: 1 * 3.77952755906, // 1 mm
+  diameter: 3 * PX_PER_MM,
+  borderWidth: 1 * PX_PER_MM,
 
   // Colors matching the octagonal tower
   fillColor: "#415a85",
   borderColor: "#c7e4db",
 
-  // Initial firing speed
+  // Attack frequency
   attacksPerSecond: 1,
+
+  // Orb movement speed
+  speedCmPerSecond: 0.8,
 
   // Active orbs
   active: [],
@@ -20,7 +23,8 @@ const AttackOrbs = {
       x,
       y,
       target,
-      speed: 0,
+      directionX: 0,
+      directionY: 0
     });
   },
 
@@ -41,6 +45,5 @@ const AttackOrbs = {
     ctx.lineWidth = this.borderWidth;
     ctx.strokeStyle = this.borderColor;
     ctx.stroke();
-  },
+  }
 };
-
