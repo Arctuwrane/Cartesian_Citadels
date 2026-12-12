@@ -4,14 +4,38 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
   <title>Cartesian Citadels</title>
+
   <link rel="stylesheet" href="style.css" />
 </head>
+
 <body>
+
+  <div id="waveCounter">
+    <div id="waveNumber">Wave 1</div>
+    <div id="waveEnemies">30 Enemies</div>
+  </div>
+
   <canvas id="gameCanvas"></canvas>
 
+  <!-- Version -->
   <script src="version.js"></script>
+
+  <!-- Game configuration -->
+  <script src="js/config.js"></script>
+
+  <!-- Game systems -->
+  <script src="js/tower.js"></script>
   <script src="js/attack-orbs.js"></script>
+  <script src="js/enemies.js"></script>
+  <script src="js/collision.js"></script>
+
+  <!-- Main engine -->
+  <script src="js/game-engine.js"></script>
+
+  <!-- Initialize game -->
   <script src="script.js"></script>
+
 </body>
 </html>
