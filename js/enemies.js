@@ -6,8 +6,12 @@
 const Enemies = {
   active: [],
 
+  // Distance beyond the screen where enemies spawn
+  spawnMargin: 50,
+
   spawn(wave) {
     const size = GAME_CONFIG.enemy.size;
+    const margin = this.spawnMargin;
 
     const width = window.innerWidth;
     const height = window.innerHeight;
@@ -18,19 +22,27 @@ const Enemies = {
     let x, y;
 
     if (edge === 0) {
+      // Top
       x = Math.random() * width;
-      y = -size;
+      y = -margin - size / 2;
+
     } else if (edge === 1) {
-      x = width + size;
+      // Right
+      x = width + margin + size / 2;
       y = Math.random() * height;
+
     } else if (edge === 2) {
+      // Bottom
       x = Math.random() * width;
-      y = height + size;
+      y = height + margin + size / 2;
+
     } else {
-      x = -size;
+      // Left
+      x = -margin - size / 2;
       y = Math.random() * height;
     }
 
+    // Calculate fixed direction toward tower
     const dx = Tower.x - x;
     const dy = Tower.y - y;
     const distance = Math.hypot(dx, dy);
@@ -100,4 +112,3 @@ const Enemies = {
     this.active = [];
   },
 };
-
