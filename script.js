@@ -11,6 +11,8 @@ const CONFIG = {
   towerBorder: "#c7e4db",
   towerDiameterPx: 3 * PX_PER_CM,   // 3 cm diameter
   borderWidthPx: 2 * PX_PER_MM,     // 2 mm border
+  versionColor: "#ffffff",
+  versionHeightPx: 1 * PX_PER_CM,   // 1 cm tall text
 };
 
 function resizeCanvas() {
@@ -49,6 +51,19 @@ function drawOctagon(x, y, radius, fillColor, strokeColor, lineWidth) {
   ctx.stroke();
 }
 
+function drawVersion(canvasHeight) {
+  const versionText = typeof GAME_VERSION !== "undefined" ? GAME_VERSION : "v0.0.0";
+  const padding = 16; // Small gap from the screen edges
+
+  ctx.fillStyle = CONFIG.versionColor;
+  ctx.font = `${CONFIG.versionHeightPx}px sans-serif`;
+  ctx.textAlign = "left";
+  ctx.textBaseline = "bottom";
+
+  // Draws in the bottom-left corner
+  ctx.fillText(versionText, padding, canvasHeight - padding);
+}
+
 function render() {
   const width = window.innerWidth;
   const height = window.innerHeight;
@@ -68,6 +83,8 @@ function render() {
     CONFIG.towerBorder,
     CONFIG.borderWidthPx
   );
+
+  drawVersion(height);
 }
 
 window.addEventListener("resize", () => {
