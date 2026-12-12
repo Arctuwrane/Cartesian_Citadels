@@ -34,6 +34,10 @@ const GameEngine = {
 
     this.resize();
 
+    // Initialize the interface
+    this.updateWaveCounter();
+    this.updateHPBar();
+
     window.addEventListener("resize", () => {
       this.resize();
       this.render();
@@ -79,9 +83,12 @@ const GameEngine = {
       this.update(deltaTime);
     }
 
+    // Always render, including GAME OVER
     this.render();
 
-    requestAnimationFrame(this.loop.bind(this));
+    if (this.running) {
+      requestAnimationFrame(this.loop.bind(this));
+    }
   },
 
   update(deltaTime) {
@@ -132,10 +139,13 @@ const GameEngine = {
     Collision.checkOrbHits();
     Collision.checkTowerHits(deltaTime);
 
+    // Update tower HP display
+    this.updateHPBar();
+
     // Check tower survival
     if (Tower.hp <= 0) {
+      Tower.hp = 0;
       this.gameOver = true;
-      this.running = false;
       return;
     }
 
@@ -147,6 +157,8 @@ const GameEngine = {
       this.wave++;
       this.spawnedThisWave = 0;
       this.spawnTimer = 0;
+
+      this.updateWaveCounter();
     }
 
     this.updateWaveCounter();
@@ -189,6 +201,31 @@ const GameEngine = {
     }
   },
 
+  updateHPBar() {
+    const fill =
+      document.getElementById("towerHPFill");
+
+    const text =
+      document.getElementById("towerHPText");
+
+    const maxHP = GAME_CONFIG.tower.maxHP;
+    const currentHP = Math.max(0, Tower.hp);
+
+    const percentage = Math.max(
+      0,
+      Math.min(100, (currentHP / maxHP) * 100)
+    );
+
+    if (fill) {
+      fill.style.width = `${percentage}%`;
+    }
+
+    if (text) {
+      text.textContent =
+        `${Math.ceil(currentHP)} / ${maxHP}`;
+    }
+  },
+
   render() {
     const ctx = this.ctx;
 
@@ -217,6 +254,7 @@ const GameEngine = {
 
     ctx.fillText(versionText, 12, height - 12);
 
+    // Game over display
     if (this.gameOver) {
       ctx.fillStyle = "#ffffff";
       ctx.textAlign = "center";
@@ -231,4 +269,3 @@ const GameEngine = {
     }
   },
 };
-
