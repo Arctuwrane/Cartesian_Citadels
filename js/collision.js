@@ -5,7 +5,7 @@
 
 const Collision = {
 
-  // Orb versus enemy
+  // Attack orb versus enemy
   checkOrbHits() {
     for (let i = AttackOrbs.active.length - 1; i >= 0; i--) {
       const orb = AttackOrbs.active[i];
@@ -48,6 +48,17 @@ const Collision = {
         Tower.radius + enemy.size / 2;
 
       if (distance <= contactDistance) {
+
+        // Keep enemy at tower perimeter
+        if (distance > 0) {
+          enemy.x = Tower.x +
+            (dx / distance) * contactDistance;
+
+          enemy.y = Tower.y +
+            (dy / distance) * contactDistance;
+        }
+
+        // STR is damage per second
         Tower.takeDamage(
           enemy.str * deltaTime
         );
@@ -55,4 +66,3 @@ const Collision = {
     }
   },
 };
-
